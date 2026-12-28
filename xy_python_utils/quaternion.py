@@ -9,8 +9,8 @@ A quaternion is represented by a 4-vector `q` as::
 
   q = q[0] + q[1]*i + q[2]*j + q[3]*k.
 
-The validity of input to the utility functions are not explicitly checked for
-efficiency reasons.
+Vectors and matrices can be passed as Python lists or NumPy arrays.
+Inputs are not explicitly validated for efficiency reasons.
 
 ========  ================================================================
 Abbr.      Meaning
@@ -33,6 +33,7 @@ import numpy as np
 
 def quatConj(q):
     """Return the conjugate of quaternion `q`."""
+    q = np.asarray(q)
     return np.append(q[0], -q[1:])
 
 def quatHProd(p, q):
@@ -54,10 +55,12 @@ def quatFromAxisAng(ax, theta):
         q = (r, v) = (cos(theta/2), sin(theta/2)*ax).
 
     Note that the input `ax` needs to be a 3x1 unit vector."""
+    ax = np.asarray(ax)
     return np.append(np.cos(theta/2), np.sin(theta/2)*ax)
 
 def quatFromRotMatx(R):
     """Get a quaternion from a given rotation matrix `R`."""
+    R = np.asarray(R)
     q = np.zeros(4)
 
     q[0] = ( R[0,0] + R[1,1] + R[2,2] + 1) / 4.0
