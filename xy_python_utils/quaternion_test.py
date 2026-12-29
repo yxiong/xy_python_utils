@@ -11,6 +11,28 @@ from unittest_utils import *
 
 class QuaternionTest(unittest.TestCase):
     """Unit test for Quaternion."""
+    def testQuaternionList(self):
+        q = [1, 0, 0, 1]
+        tol = 1e-12
+        check_near(quatConj(q), [1, 0, 0, -1], tol)
+        check_near(quatRecip(q), [0.5, 0, 0, -0.5], tol)
+        check_near(rotVecByQuat([1, 0, 0], q), [0, 1, 0], tol)
+        self.assertEqual(q, [1, 0, 0, 1])
+
+    def testAxisList(self):
+        ax = [0, 0, 1]
+        theta = np.pi / 2
+        s = np.sqrt(0.5)
+        check_near(quatFromAxisAng(ax, theta), [s, 0, 0, s], 1e-12)
+        check_near(rotVecByAxisAng([1, 0, 0], ax, theta), [0, 1, 0], 1e-12)
+
+    def testRotationMatrixList(self):
+        R = [[0, -1, 0], [1, 0, 0], [0, 0, 1]]
+        s = np.sqrt(0.5)
+        q = [s, 0, 0, s]
+        check_near(quatFromRotMatx(R), q, 1e-12)
+        check_near(quatToRotMatx(q), R, 1e-12)
+
     def testQuadHProd(self):
         o = np.array([1, 0, 0, 0])
         i = np.array([0, 1, 0, 0])
@@ -41,7 +63,7 @@ class QuaternionTest(unittest.TestCase):
         np.random.seed(0)
         tol = 1e-12
         nTest = 100
-        for iTest in xrange(nTest):
+        for iTest in range(nTest):
             q = np.random.randn(4)
             p = quatConj(q)
             n = np.array([np.dot(q,q), 0, 0, 0])
@@ -53,7 +75,7 @@ class QuaternionTest(unittest.TestCase):
         tol = 1e-12
         o = np.array([1,0,0,0])
         nTest = 100
-        for iTest in xrange(nTest):
+        for iTest in range(nTest):
             q = np.random.randn(4)
             p = quatRecip(q)
 
@@ -64,7 +86,7 @@ class QuaternionTest(unittest.TestCase):
         np.random.seed(0)
         tol = 1e-12
         nTest = 100
-        for iTest in xrange(nTest):
+        for iTest in range(nTest):
             # Rotate the vector by two different methods and check whether the
             # results are the same.
             v = np.random.randn(3)
@@ -78,7 +100,7 @@ class QuaternionTest(unittest.TestCase):
         np.random.seed(0)
         tol = 1e-12
         nTest = 100
-        for iTest in xrange(nTest):
+        for iTest in range(nTest):
             # Convert back and forth between quaternion and rotation matrix.
             q = np.random.randn(4)
             q /= np.linalg.norm(q)
